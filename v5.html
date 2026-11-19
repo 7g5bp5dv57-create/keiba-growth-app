@@ -337,7 +337,21 @@ const modules = {
 };
 
 function openPanel(n){
+  if(n===2){
 
+    document.getElementById("panel").style.display="none";
+
+    document.getElementById("abilitySection").style.display="block";
+
+    updateAbilityHorses();
+
+    document.getElementById("abilitySection").scrollIntoView({behavior:"smooth"});
+
+    return;
+
+  }
+
+  document.getElementById("abilitySection").style.display="none";
   document.getElementById("panelTitle").textContent=modules[n][0];
 
   document.getElementById("panelText").textContent=modules[n][1]+" 現在は開発準備中です。";
