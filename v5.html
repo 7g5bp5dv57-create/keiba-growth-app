@@ -351,6 +351,19 @@ function openPanel(n){
 
   }
 
+    if(n===3){
+
+    document.getElementById("panel").style.display="none";
+
+    document.getElementById("abilitySection").style.display="none";
+
+    document.getElementById("expansionSection").style.display="block";
+
+    document.getElementById("expansionSection").scrollIntoView({behavior:"smooth"});
+
+    return;
+
+  }
   document.getElementById("abilitySection").style.display="none";
   document.getElementById("panelTitle").textContent=modules[n][0];
 
