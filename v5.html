@@ -759,7 +759,124 @@ style="margin-top:15px;padding:12px;background:#374151;border-radius:8px;">
   </button>
 
 </section>
+<script>
+
+let runningStyles = JSON.parse(
+
+  localStorage.getItem("keibaGrowthV5Styles") || "{}"
+
+);
+
+function renderRunningStyles(){
+
+  const list = document.getElementById("runningStyleList");
+
+  if(entryHorses.length === 0){
+
+    list.innerHTML = "先に出走表を登録してください";
+
+    return;
+
+  }
+
+  list.innerHTML = entryHorses.map((h,i)=>`
+
+    <div style="padding:12px;margin:10px 0;background:#374151;border-radius:8px;">
+
+      <strong>${h.number}番 ${h.name}</strong>
+
+      <select onchange="saveRunningStyle(${i},this.value)"
+
+      style="width:100%;padding:10px;margin-top:8px;">
+
+        <option value="">脚質を選択</option>
+
+        <option value="逃げ">逃げ</option>
+
+        <option value="先行">先行</option>
+
+        <option value="差し">差し</option>
+
+        <option value="追込">追込</option>
+
+      </select>
+
+    </div>
+
+  `).join("");
+
+  entryHorses.forEach((h,i)=>{
+
+    const selects = list.querySelectorAll("select");
+
+    selects[i].value = runningStyles[String(h.number)] || "";
+
+  });
+
+}
+
+function saveRunningStyle(index,style){
+
+  const number = String(entryHorses[index].number);
+
+  runningStyles[number] = style;
+
+  localStorage.setItem(
+
+    "keibaGrowthV5Styles",
+
+    JSON.stringify(runningStyles)
+
+  );
+
+}
+function analyzeExpansion(){
+
+  const styles = Object.values(runningStyles);
+
+  const nige = styles.filter(s=>s==="逃げ").length;
+
+  const senko = styles.filter(s=>s==="先行").length;
+
+  const sashi = styles.filter(s=>s==="差し").length;
+
+  const oikomi = styles.filter(s=>s==="追込").length;
+
+  let pace = "平均ペース";
+
+  if(nige >= 3){
+
+    pace = "ハイペース予想";
+
+  }else if(nige === 0 && senko <= 2){
+
+    pace = "スローペース予想";
+
+  }
+
+  document.getElementById("expansionResult").innerHTML = `
+
+    <h3>展開分析結果</h3>
+
+    <p>逃げ：${nige}頭</p>
+
+    <p>先行：${senko}頭</p>
+
+    <p>差し：${sashi}頭</p>
+
+    <p>追込：${oikomi}頭</p>
+
+    <h3>${pace}</h3>
+
+  `;
+
+}
+
+renderRunningStyles();
+</script>
+  
 </body>
+  
 
 </html>
 
