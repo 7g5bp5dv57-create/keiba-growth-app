@@ -814,9 +814,22 @@ function saveRunningStyle(index,style){
   );
 
 }
+
+
+
 function analyzeExpansion(){
 
-  const styles = Object.values(runningStyles);
+  const horses = entryHorses.filter(h =>
+
+    runningStyles[String(h.number)]
+
+  );
+
+  const styles = horses.map(h =>
+
+    runningStyles[String(h.number)]
+
+  );
 
   const nige = styles.filter(s=>s==="逃げ").length;
 
@@ -838,6 +851,60 @@ function analyzeExpansion(){
 
   }
 
+  let scores = {};
+
+  horses.forEach(h=>{
+
+    const style = runningStyles[String(h.number)];
+
+    let score = 50;
+
+    if(pace === "スローペース予想"){
+
+      if(style === "逃げ") score = 90;
+
+      if(style === "先行") score = 85;
+
+      if(style === "差し") score = 60;
+
+      if(style === "追込") score = 40;
+
+    }
+
+    if(pace === "平均ペース"){
+
+      if(style === "逃げ") score = 60;
+
+      if(style === "先行") score = 85;
+
+      if(style === "差し") score = 85;
+
+      if(style === "追込") score = 60;
+
+    }
+
+    if(pace === "ハイペース予想"){
+
+      if(style === "逃げ") score = 40;
+
+      if(style === "先行") score = 60;
+
+      if(style === "差し") score = 90;
+
+      if(style === "追込") score = 85;
+
+    }
+
+    scores[String(h.number)] = score;
+
+  });
+
+  const ranking = horses.slice().sort((a,b)=>
+
+    scores[String(b.number)] - scores[String(a.number)]
+
+  );
+
   document.getElementById("expansionResult").innerHTML = `
 
     <h3>展開分析結果</h3>
@@ -851,6 +918,24 @@ function analyzeExpansion(){
     <p>追込：${oikomi}頭</p>
 
     <h3>${pace}</h3>
+
+    <hr>
+
+    <h3>展開有利度ランキング</h3>
+
+    ${ranking.map((h,i)=>`
+
+      <div style="padding:10px;margin:8px 0;background:#374151;border-radius:8px;">
+
+        <strong>${i+1}位　${h.number}番 ${h.name}</strong>
+
+        <p>脚質：${runningStyles[String(h.number)]}</p>
+
+        <p>展開有利度：${scores[String(h.number)]}点</p>
+
+      </div>
+
+    `).join("")}
 
   `;
 
