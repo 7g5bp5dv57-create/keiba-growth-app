@@ -904,7 +904,25 @@ function analyzeExpansion(){
     scores[String(b.number)] - scores[String(a.number)]
 
   );
+  let nigeBattle = "";
 
+  if(nige === 0){
+
+    nigeBattle = "逃げ馬なし";
+
+  }else if(nige === 1){
+
+    nigeBattle = "単騎逃げの可能性";
+
+  }else if(nige === 2){
+
+    nigeBattle = "逃げ馬同士の競り合いに注意";
+
+  }else{
+
+    nigeBattle = "逃げ馬が多く激しい競り合いに注意";
+
+  }
   document.getElementById("expansionResult").innerHTML = `
 
     <h3>展開分析結果</h3>
@@ -918,7 +936,7 @@ function analyzeExpansion(){
     <p>追込：${oikomi}頭</p>
 
     <h3>${pace}</h3>
-
+    <p>逃げ馬の展開：${nigeBattle}</p>　
     <hr>
 
     <h3>展開有利度ランキング</h3>
