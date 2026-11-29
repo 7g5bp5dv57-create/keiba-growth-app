@@ -923,6 +923,54 @@ function analyzeExpansion(){
     nigeBattle = "逃げ馬が多く激しい競り合いに注意";
 
   }
+ 
+  
+
+  const comments = {};
+
+  horses.forEach(h=>{
+
+    const style = runningStyles[String(h.number)];
+
+    let comment = "";
+
+    if(style === "逃げ"){
+
+      comment = nige >= 2
+
+        ? "逃げ馬同士の競り合いによる消耗に注意"
+
+        : "単騎で逃げられれば自分のペースに持ち込める可能性";
+
+    }else if(style === "先行"){
+
+      comment = pace === "ハイペース予想"
+
+        ? "前半の速い流れに巻き込まれない位置取りが重要"
+
+        : "好位を確保できれば展開面で有利になる可能性";
+
+    }else if(style === "差し"){
+
+      comment = pace === "ハイペース予想"
+
+        ? "前が速くなれば差しが届く可能性"
+
+        : "流れ次第で末脚を生かせる可能性";
+
+    }else if(style === "追込"){
+
+      comment = pace === "ハイペース予想"
+
+        ? "前崩れになれば浮上する可能性"
+
+        : "展開の助けが必要になりそう";
+
+    }
+
+    comments[String(h.number)] = comment;
+
+  });
   document.getElementById("expansionResult").innerHTML = `
 
     <h3>展開分析結果</h3>
