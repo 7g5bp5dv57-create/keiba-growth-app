@@ -340,7 +340,7 @@ const modules = {
 function renderHoleHorseInputs(){
 
   const favorite = document.getElementById("holeFavorite");
-
+favorite.onchange = renderHoleHorseInputs;
   const list = document.getElementById("holeOddsInputs");
 
   if(entryHorses.length === 0){
