@@ -337,6 +337,21 @@ const modules = {
 };
 
 function openPanel(n){
+    if(n===4){
+
+    document.getElementById("panel").style.display="none";
+
+    document.getElementById("abilitySection").style.display="none";
+
+    document.getElementById("expansionSection").style.display="none";
+
+    document.getElementById("holeSection").style.display="block";
+
+    document.getElementById("holeSection").scrollIntoView({behavior:"smooth"});
+
+    return;
+
+  }
   if(n===2){
 
     document.getElementById("panel").style.display="none";
