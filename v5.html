@@ -336,6 +336,74 @@ const modules = {
 
 };
 
+
+function renderHoleHorseInputs(){
+
+  const favorite = document.getElementById("holeFavorite");
+
+  const list = document.getElementById("holeOddsInputs");
+
+  if(entryHorses.length === 0){
+
+    list.innerHTML = "先に出走表を登録してください";
+
+    return;
+
+  }
+
+  const selected = favorite.value;
+
+  favorite.innerHTML =
+
+    '<option value="">1番人気を選択してください</option>' +
+
+    entryHorses.map(h =>
+
+      `<option value="${h.number}">${h.number}番 ${h.name}</option>`
+
+    ).join("");
+
+  favorite.value = selected;
+
+  const favoriteNumber = favorite.value;
+
+  list.innerHTML = entryHorses
+
+    .filter(h => String(h.number) !== String(favoriteNumber))
+
+    .map(h => `
+
+      <div style="padding:12px;margin:10px 0;background:#374151;border-radius:8px;">
+
+        <strong>${h.number}番 ${h.name}</strong>
+
+        <p>相手 → 1番人気</p>
+
+        <input type="number" step="0.1" min="0"
+
+        id="holeToFavorite${h.number}"
+
+        placeholder="馬単オッズ"
+
+        style="width:100%;padding:10px;">
+
+        <p>1番人気 → 相手</p>
+
+        <input type="number" step="0.1" min="0"
+
+        id="favoriteToHole${h.number}"
+
+        placeholder="馬単オッズ"
+
+        style="width:100%;padding:10px;">
+
+      </div>
+
+    `).join("");
+
+}
+
+
 function openPanel(n){
     if(n===4){
 
