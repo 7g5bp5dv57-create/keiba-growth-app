@@ -404,6 +404,108 @@ favorite.onchange = renderHoleHorseInputs;
 }
 
 
+
+function analyzeHoleHorses(){
+
+  const favorite = document.getElementById("holeFavorite").value;
+
+  const result = document.getElementById("holeResult");
+
+  if(!favorite){
+
+    result.textContent = "1番人気を選択してください";
+
+    return;
+
+  }
+
+  const horses = entryHorses
+
+    .filter(h => String(h.number) !== String(favorite))
+
+    .map(h => {
+
+      const toFavorite = parseFloat(
+
+        document.getElementById("holeToFavorite" + h.number).value
+
+      );
+
+      const fromFavorite = parseFloat(
+
+        document.getElementById("favoriteToHole" + h.number).value
+
+      );
+
+      return {
+
+        number: h.number,
+
+        name: h.name,
+
+        diff: toFavorite - fromFavorite
+
+      };
+
+    });
+
+  if(horses.some(h => !Number.isFinite(h.diff) ||
+
+     h.diff <= -Infinity)){
+
+    result.textContent = "すべての馬のオッズを正しく入力してください";
+
+    return;
+
+  }
+
+  horses.sort((a,b) => a.diff - b.diff);
+
+  let candidate = null;
+
+  let gap = 0;
+
+  for(let i=0; i<horses.length-1; i++){
+
+    const currentGap = horses[i+1].diff - horses[i].diff;
+
+    if(currentGap >= 10){
+
+      candidate = horses[i];
+
+      gap = currentGap;
+
+      break;
+
+    }
+
+  }
+
+  let html = "<h3>オッズ差ランキング</h3>";
+
+  horses.forEach((h,i)=>{
+
+    html += `<p>${i+1}位：${h.number}番 ${h.name}　差 ${h.diff.toFixed(1)}</p>`;
+
+  });
+
+  if(candidate){
+
+    html += `<h3>穴馬候補</h3>
+
+      <p>${candidate.number}番 ${candidate.name}</p>
+
+      <p>境目の差：${gap.toFixed(1)}</p>`;
+
+  }else{
+
+    html += "<p>10以上の境目は見つかりませんでした。</p>";
+
+  }
+
+  result.innerHTML = html;
+
+}
 function openPanel(n){
     if(n===4){
 
